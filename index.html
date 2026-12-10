@@ -7,7 +7,7 @@
 <meta name="robots" content="noindex,nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Hebrew:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
   --accent:#2563FF;
@@ -291,6 +291,31 @@ footer b{display:block;color:var(--ink);font-size:15px}
 .reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}}
 @media (max-width:760px){.nowthen,.steps3{grid-template-columns:1fr}.invest .amt{font-size:28px}}
+
+.jobsteps{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
+.jobsteps .col{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+.jobsteps .col.then{border-color:var(--accent);box-shadow:var(--shadow)}
+.jobsteps h3{font-size:13px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
+.jobsteps .then h3{color:var(--accent)}
+.jobsteps ol{list-style:none;display:flex;flex-direction:column;gap:8px}
+.jobsteps li{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:10px 12px;border-radius:10px;background:var(--page);color:var(--ink);font-weight:500}
+.jobsteps li em{font-style:normal;font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;padding:3px 9px;border-radius:99px;white-space:nowrap}
+.jobsteps li em.you{background:var(--spark-soft);color:var(--spark)}
+.jobsteps li em.ag{background:var(--ok-soft);color:var(--ok)}
+.jobsteps .sum{margin-top:14px;font-family:"Instrument Serif",Georgia,serif;font-size:26px;color:var(--ink);line-height:1.15}
+.costline{margin-top:18px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.costline div{border-top:1px solid var(--ink);padding-top:12px}
+.costline b{display:block;font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:30px;color:var(--ink);line-height:1.1}
+.costline span{color:var(--muted);font-size:14.5px}
+.flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:10px;align-items:stretch;margin-top:8px}
+.flow .node{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;min-width:0}
+.flow .node.mid{border-color:var(--ink)}
+.flow .node small{display:block;font-size:12px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.flow .node b{display:block;color:var(--ink);font-size:17px;margin-bottom:4px}
+.flow .node span{color:var(--body);font-size:15px}
+.flow .arrow{align-self:center;color:var(--muted);font-size:22px}
+.more{color:var(--muted);margin-top:14px}
+@media (max-width:760px){.jobsteps,.costline{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.flow .arrow{transform:rotate(90deg);justify-self:center}}
 </style>
 </head>
 <body>
@@ -333,6 +358,49 @@ footer b{display:block;color:var(--ink);font-size:15px}
         </ul>
       </div>
     </div>
+
+    <div class="jobsteps">
+      <div class="col">
+        <h3>Every new request, today</h3>
+        <ol>
+          <li>Answer the message <em class="you">You</em></li>
+          <li>Ask where, when, which floor <em class="you">You</em></li>
+          <li>Ask for a photo <em class="you">You</em></li>
+          <li>Put the job in Jobber <em class="you">You</em></li>
+          <li>Send the price <em class="you">You</em></li>
+        </ol>
+        <div class="sum">Five steps, all yours.</div>
+      </div>
+      <div class="col then">
+        <h3>Every new request, after</h3>
+        <ol>
+          <li>Answer the message <em class="ag">Agent</em></li>
+          <li>Ask where, when, which floor <em class="ag">Agent</em></li>
+          <li>Ask for a photo <em class="ag">Agent</em></li>
+          <li>Put the job in Jobber <em class="ag">Agent</em></li>
+          <li>Send the price <em class="you">You</em></li>
+        </ol>
+        <div class="sum">One step left for you.</div>
+      </div>
+    </div>
+
+    <div class="costline">
+      <div><b>About $38,000 a year</b><span>What a front desk hire costs. US median pay for a receptionist, Bureau of Labor Statistics, May 2025.</span></div>
+      <div><b>$2,000 once, then $249 a month</b><span>What this costs, and it answers at 9pm.</span></div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="two">
+    <div class="kicker">What you are getting</div>
+    <h2 id="two">Two things, built as one system.</h2>
+    <p class="sub">The agent handles your customers. Your ChatGPT handles your questions. Jobber sits in the middle, so both always see the same jobs.</p>
+    <div class="flow">
+      <div class="node"><small>One</small><b>The agent on your WhatsApp</b><span>Answers customers, asks your questions, never says a price, and writes each job up.</span></div>
+      <div class="arrow" aria-hidden="true">&rarr;</div>
+      <div class="node mid"><small>The middle</small><b>Jobber</b><span>Your customers, requests, schedule and invoices. Every job the agent takes lands here.</span></div>
+      <div class="arrow" aria-hidden="true">&larr;</div>
+      <div class="node"><small>Two</small><b>Your ChatGPT, connected</b><span>Reads Jobber, your email and your calendar. Ask it anything, and get one message every morning.</span></div>
+    </div>
   </section>
 
   <section class="block" aria-labelledby="see-it">
@@ -342,7 +410,7 @@ footer b{display:block;color:var(--ink);font-size:15px}
 
     <div class="tabs" role="tablist" aria-label="Choose a chat">
       <button class="tab" role="tab" id="tab-a" aria-selected="true" aria-controls="demo-area" data-s="a">A couch at 9pm</button>
-      <button class="tab" role="tab" id="tab-b" aria-selected="false" aria-controls="demo-area" data-s="b" tabindex="-1">A voice note in Hebrew</button>
+      <button class="tab" role="tab" id="tab-b" aria-selected="false" aria-controls="demo-area" data-s="b" tabindex="-1">A voice note</button>
       <button class="tab" role="tab" id="tab-c" aria-selected="false" aria-controls="demo-area" data-s="c" tabindex="-1">How much?</button>
     </div>
 
@@ -495,6 +563,7 @@ footer b{display:block;color:var(--ink);font-size:15px}
         <li><b>Google reviews.</b> After a job, it asks the customer for a review.</li>
         <li><b>A new website.</b> One that sends people straight to your WhatsApp.</li>
       </ul>
+      <p class="more">And more, once this is running and we see where your time still goes.</p>
     </div>
   </section>
 
@@ -562,20 +631,19 @@ footer b{display:block;color:var(--ink);font-size:15px}
     },
     b: {
       name:"Yael S.", initials:"YS", day:"Yesterday",
-      note:"It hears the voice note, answers in the customer's language, and still writes your job up in English.",
+      note:"It listens to the voice note, writes down what was said, and carries on like any other message.",
       steps:[
         {label:"Heard a voice note"},
-        {label:"Wrote down what was said", he:"שלום, אני צריכה מישהו שיתלה לי שני מדפים וטלוויזיה בסלון. אפשר ביום רביעי?", en:"Hi, I need someone to hang two shelves and a TV in the living room. Is Wednesday possible?"},
+        {label:"Wrote down what was said", detail:"Hi, I need someone to hang two shelves and a TV in the living room. Is Wednesday possible?"},
         {label:"Matched it to Handyman work"},
-        {label:"Answered in Hebrew"},
         {label:"Asked what is still missing"},
         {label:"Checked the rule: never say a price", rule:true},
         {label:"Wrote the job into Jobber"},
-        {label:"Sent the owner the write-up", detail:"In English: hang two shelves and a TV, Wednesday. Waiting on address, floor and TV size. Needs a price."}
+        {label:"Sent the owner the write-up", detail:"Hang two shelves and a TV, Wednesday. Waiting on address, floor and TV size. Needs a price."}
       ],
       events:[
         {who:"c", time:"10:41 PM", kind:"voice", len:"0:24", light:[0,1,2]},
-        {who:"a", time:"10:41 PM", rtl:true, text:"שלום יעל! בשמחה. כמה פרטים קטנים: מה הכתובת ובאיזו קומה? כמה אינץ׳ הטלוויזיה, ויש לך כבר מתקן לתלייה? אם אפשר, שלחי תמונה של הקיר. מוטי ישלח לך את המחיר בקרוב.", trans:"Hi Yael! Happy to help. A few details: what is the address and which floor? How many inches is the TV, and do you already have a wall mount? If you can, send a photo of the wall. Motti will send you the price soon.", light:[3,4,5,6,7]}
+        {who:"a", time:"10:41 PM", text:"Hi Yael, happy to help. A few details: what is the address and which floor? How many inches is the TV, and do you already have a wall mount? If you can, send a photo of the wall. Motti will send you the price soon.", light:[3,4,5,6]}
       ]
     },
     c: {

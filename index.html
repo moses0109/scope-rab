@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rent A Bro | RelayOps AI</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=Noto+Sans+Hebrew:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --accent:#2563FF;
+  --accent-soft:#E8EEFF;
+  --spark:#FF6A2B;
+  --spark-soft:#FFEDE4;
+  --ink:#0B1530;
+  --body:#242B40;
+  --muted:#5A6479;
+  --line:#DDE1EA;
+  --paper:#FFFFFF;
+  --page:#F6F7FA;
+  --card:#FFFFFF;
+  --phone-frame:#0B1530;
+  --chat-bg:#EEF1F6;
+  --chat-dot:#DCE1EA;
+  --chat-head:#FFFFFF;
+  --bubble-in:#FFFFFF;
+  --bubble-out:#DCE6FF;
+  --bubble-ink:#0B1530;
+  --bubble-meta:#5A6479;
+  --ok:#1E8A55;
+  --ok-soft:#E3F4EA;
+  --tile-bg:#C9D3E3;
+  --tile-ink:#5A6479;
+  --btn-bg:#2563FF;
+  --btn-ink:#FFFFFF;
+  --btn-ghost:#FFFFFF;
+  --focus:#FF6A2B;
+  --shadow:0 1px 2px rgba(11,21,48,.06),0 8px 24px rgba(11,21,48,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --accent:#6E95FF;
+    --accent-soft:#18244A;
+    --spark:#FF8A55;
+    --spark-soft:#3A2218;
+    --ink:#EEF1F8;
+    --body:#CDD3E1;
+    --muted:#98A1B6;
+    --line:#2A3350;
+    --paper:#0E1428;
+    --page:#0A0F1F;
+    --card:#121A33;
+    --phone-frame:#1F2A4A;
+    --chat-bg:#0F1730;
+    --chat-dot:#18213F;
+    --chat-head:#161F3D;
+    --bubble-in:#1C2647;
+    --bubble-out:#24396F;
+    --bubble-ink:#EEF1F8;
+    --bubble-meta:#A3ACC2;
+    --ok:#5CCB91;
+    --ok-soft:#14301F;
+    --tile-bg:#2B3758;
+    --tile-ink:#A3ACC2;
+    --btn-bg:#6E95FF;
+    --btn-ink:#0A0F1F;
+    --btn-ghost:#121A33;
+    --focus:#FF8A55;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+  }
+}
+:root[data-theme="dark"]{
+  --accent:#6E95FF;
+  --accent-soft:#18244A;
+  --spark:#FF8A55;
+  --spark-soft:#3A2218;
+  --ink:#EEF1F8;
+  --body:#CDD3E1;
+  --muted:#98A1B6;
+  --line:#2A3350;
+  --paper:#0E1428;
+  --page:#0A0F1F;
+  --card:#121A33;
+  --phone-frame:#1F2A4A;
+  --chat-bg:#0F1730;
+  --chat-dot:#18213F;
+  --chat-head:#161F3D;
+  --bubble-in:#1C2647;
+  --bubble-out:#24396F;
+  --bubble-ink:#EEF1F8;
+  --bubble-meta:#A3ACC2;
+  --ok:#5CCB91;
+  --ok-soft:#14301F;
+  --tile-bg:#2B3758;
+  --tile-ink:#A3ACC2;
+  --btn-bg:#6E95FF;
+  --btn-ink:#0A0F1F;
+  --btn-ghost:#121A33;
+  --focus:#FF8A55;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 8px 24px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--page);color:var(--ink);font-family:"Geist",ui-sans-serif,system-ui,sans-serif;font-size:16px;line-height:1.55;overflow-x:hidden}
+[lang="he"]{font-family:"Noto Sans Hebrew","Geist",system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:6px}
+button{font:inherit;color:inherit;cursor:pointer}
+
+header.top{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 0;border-bottom:1px solid var(--ink)}
+.built{font-size:12px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;color:var(--accent)}
+.by{font-size:12px;color:var(--muted);letter-spacing:.9px;text-transform:uppercase;text-align:right}
+
+.hero{padding:44px 0 28px}
+.kicker{font-size:12px;font-weight:600;color:var(--accent);text-transform:uppercase;letter-spacing:1.2px;margin-bottom:10px}
+h1{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(38px,7vw,64px);line-height:1.02;letter-spacing:-.5px;text-wrap:balance;color:var(--ink)}
+.lede{margin-top:14px;font-size:18px;color:var(--body);max-width:640px}
+h2{font-family:"Instrument Serif",Georgia,serif;font-weight:400;font-size:clamp(28px,4.5vw,38px);line-height:1.1;margin-bottom:8px;text-wrap:balance;color:var(--ink)}
+.sub{color:var(--muted);max-width:640px;margin-bottom:22px}
+section.block{padding:44px 0;border-top:1px solid var(--line)}
+.tag{display:inline-block;font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--spark);background:var(--spark-soft);padding:2px 8px;border-radius:999px}
+
+/* demo */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tab{background:var(--btn-ghost);border:1px solid var(--line);color:var(--ink);padding:9px 14px;border-radius:999px;font-size:15px;font-weight:500;transition:background .15s,border-color .15s}
+.tab:hover{border-color:var(--accent)}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--btn-ink)}
+.demo{display:grid;grid-template-columns:minmax(0,370px) minmax(0,1fr);gap:28px;align-items:start}
+.phone{background:var(--phone-frame);border-radius:38px;padding:12px;box-shadow:var(--shadow);width:100%;max-width:370px}
+.screen{background:var(--chat-bg);border-radius:28px;overflow:hidden;display:flex;flex-direction:column;min-height:600px}
+.chat-head{background:var(--chat-head);display:flex;align-items:center;gap:10px;padding:14px 14px 12px;border-bottom:1px solid var(--line)}
+.avatar{width:36px;height:36px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:600;font-size:14px;flex:0 0 36px}
+.chat-head b{display:block;font-size:15px;font-weight:600;color:var(--ink);line-height:1.2}
+.chat-head span{font-size:12px;color:var(--muted)}
+.chat{flex:1;padding:14px 12px 18px;display:flex;flex-direction:column;gap:8px;background-color:var(--chat-bg);background-image:radial-gradient(var(--chat-dot) 1px,transparent 1px);background-size:16px 16px}
+.day{align-self:center;font-size:11px;color:var(--muted);background:var(--chat-head);padding:3px 10px;border-radius:8px;margin-bottom:4px}
+.msg{max-width:84%;padding:8px 10px 6px;border-radius:14px;font-size:14.5px;line-height:1.4;color:var(--bubble-ink);box-shadow:0 1px 1px rgba(11,21,48,.08);animation:pop .25s ease-out}
+.msg.in{align-self:flex-start;background:var(--bubble-in);border-top-left-radius:4px}
+.msg.out{align-self:flex-end;background:var(--bubble-out);border-top-right-radius:4px}
+.msg .meta{display:block;text-align:right;font-size:11px;color:var(--bubble-meta);margin-top:3px}
+.msg .who{display:block;font-size:11px;font-weight:600;color:var(--accent);margin-bottom:2px}
+.msg .trans{display:block;font-size:12px;color:var(--bubble-meta);margin-top:6px;padding-top:6px;border-top:1px solid var(--line);direction:ltr;text-align:left;font-family:"Geist",system-ui,sans-serif}
+.msg[dir="rtl"] .who{text-align:right}
+.msg[dir="rtl"] .meta{text-align:left;direction:ltr}
+.photo{padding:4px 4px 6px}
+.photo svg{display:block;width:210px;max-width:100%;height:auto;border-radius:10px}
+.photo .cap{padding:6px 6px 0;display:block}
+.voice{display:flex;align-items:center;gap:10px;min-width:220px}
+.voice .pbtn{width:30px;height:30px;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:0 0 30px}
+.voice svg.wave{flex:1;height:28px;min-width:0}
+.voice .len{font-size:12px;color:var(--bubble-meta)}
+.typing{align-self:flex-end;background:var(--bubble-out);border-radius:14px;padding:10px 14px;display:flex;gap:4px}
+.typing i{width:6px;height:6px;border-radius:50%;background:var(--bubble-meta);animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;box-shadow:var(--shadow)}
+.panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.panel h3{font-size:17px;font-weight:600;color:var(--ink)}
+.controls{display:flex;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--btn-bg);color:var(--btn-ink);border:1px solid var(--btn-bg);padding:9px 16px;border-radius:10px;font-weight:600;font-size:15px;box-shadow:0 1px 0 rgba(11,21,48,.15);transition:transform .1s,filter .15s}
+.btn:hover{filter:brightness(1.06)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:var(--btn-ghost);color:var(--ink);border-color:var(--line)}
+.btn[disabled]{opacity:.55;cursor:default}
+.steps{list-style:none;counter-reset:s}
+.steps li{position:relative;padding:10px 0 10px 40px;border-top:1px solid var(--line);color:var(--muted);transition:color .2s}
+.steps li:first-child{border-top:1px solid var(--ink)}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:0;top:9px;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-size:13px;font-weight:600;color:var(--muted);background:var(--card);transition:all .2s}
+.steps li.done{color:var(--ink)}
+.steps li.done::before{content:"";background:var(--ok-soft);border-color:var(--ok);background-image:linear-gradient(var(--ok),var(--ok));background-size:0 0}
+.steps li.done::after{content:"";position:absolute;left:9px;top:16px;width:8px;height:12px;border:solid var(--ok);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.steps li.active{color:var(--ink)}
+.steps li.active::before{background:var(--accent);border-color:var(--accent);color:var(--btn-ink)}
+.steps li.rule.done::before,.steps li.rule.active::before{background:var(--spark-soft);border-color:var(--spark)}
+.steps li.rule.done::after{border-color:var(--spark)}
+.steps li.rule.active::before{background:var(--spark);color:var(--btn-ink)}
+.steps .label{font-weight:600;font-size:15px}
+.steps .detail{display:none;margin-top:6px;font-size:14px;color:var(--body);background:var(--page);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.steps li.done .detail,.steps li.active .detail{display:block}
+.detail .he{font-size:15px;color:var(--ink)}
+.detail .en{display:block;color:var(--muted);margin-top:4px;font-size:13px}
+.note{margin-top:14px;font-size:13px;color:var(--muted)}
+
+/* cards */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow);min-width:0}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.card-title{font-size:13px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+.wa-msg{background:var(--chat-bg);border-radius:14px;padding:14px}
+.wa-msg .bubble{background:var(--bubble-in);border-radius:12px;border-top-left-radius:4px;padding:12px 14px;color:var(--bubble-ink);font-size:14.5px;box-shadow:0 1px 1px rgba(11,21,48,.08)}
+.wa-msg .bubble b{color:var(--bubble-ink)}
+.rows{list-style:none;margin-top:8px}
+.rows li{display:flex;gap:10px;padding:5px 0;border-top:1px solid var(--line);font-size:14px}
+.rows li:first-child{border-top:0}
+.rows .k{flex:0 0 78px;color:var(--bubble-meta)}
+.rows .v{min-width:0}
+.needs{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;color:var(--spark);background:var(--spark-soft);padding:3px 10px;border-radius:999px}
+.thumbs{display:flex;gap:6px;margin-top:2px}
+.thumbs svg{width:44px;height:44px;border-radius:6px;display:block}
+.jobber{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.jobber-head{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:12px 14px;background:var(--page);border-bottom:1px solid var(--line)}
+.jobber-head b{font-size:15px}
+.status{font-size:12px;font-weight:600;color:var(--accent);background:var(--accent-soft);padding:2px 9px;border-radius:999px;white-space:nowrap}
+.jobber-body{padding:12px 14px}
+.field{padding:7px 0;border-top:1px solid var(--line)}
+.field:first-child{border-top:0}
+.field .k{display:block;font-size:12px;text-transform:uppercase;letter-spacing:.7px;color:var(--muted)}
+.field .v{font-size:14.5px;color:var(--ink)}
+
+.morning h4,.list-card h4{font-size:14px;font-weight:600;color:var(--bubble-ink);margin:12px 0 4px}
+.morning h4:first-child{margin-top:0}
+.morning ul{list-style:none}
+.morning li{font-size:14.5px;padding:3px 0;color:var(--bubble-ink)}
+.morning .t{display:inline-block;min-width:74px;color:var(--bubble-meta)}
+
+/* ask */
+.gpt{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);overflow:hidden}
+.gpt-head{padding:12px 16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.gpt-head b{font-size:15px}
+.gpt-body{padding:18px 16px;display:flex;flex-direction:column;gap:12px;min-height:180px}
+.q{align-self:flex-end;background:var(--page);border:1px solid var(--line);border-radius:16px;padding:9px 14px;max-width:85%;font-size:15px}
+.a{max-width:100%;font-size:15px;color:var(--body)}
+.a ul{margin:6px 0 0 18px}
+.a li{margin:3px 0}
+.empty{color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding:14px 16px;border-top:1px solid var(--line);background:var(--page)}
+.chip{background:var(--btn-ghost);border:1px solid var(--line);color:var(--ink);padding:9px 14px;border-radius:12px;font-size:14.5px;font-weight:500;text-align:left}
+.chip:hover{border-color:var(--accent)}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+
+.list-card ul{list-style:none}
+.list-card li{position:relative;padding:10px 0 10px 22px;border-top:1px solid var(--line);color:var(--body)}
+.list-card li:first-child{border-top:1px solid var(--ink)}
+.list-card li::before{content:"";position:absolute;left:0;top:19px;width:10px;height:2px;background:var(--accent)}
+.list-card li b{color:var(--ink);font-weight:600}
+.list-card.off li::before{background:var(--muted)}
+.next li::before{width:7px;height:7px;border-radius:50%;top:17px;background:var(--spark)}
+
+footer{padding:30px 0 50px;border-top:1px solid var(--ink);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:14px}
+footer b{display:block;color:var(--ink);font-size:15px}
+
+@media (min-width:821px){.panel{position:sticky;top:20px}}
+@media (max-width:820px){
+  .demo{grid-template-columns:1fr}
+  .phone{margin:0 auto}
+  .grid2,.grid3{grid-template-columns:1fr}
+}
+@media (max-width:420px){
+  .wrap{padding:0 16px}
+  .phone{border-radius:30px;padding:8px}
+  .screen{border-radius:24px;min-height:520px}
+  .panel{padding:16px}
+  .rows .k{flex-basis:66px}
+  .voice{min-width:0}
+}
+@media (prefers-reduced-motion: reduce){
+  *{animation:none!important;transition:none!important}
+}
+
+.top{align-items:center}
+.logo{height:22px;width:auto;display:block}
+.top .built{margin-left:14px;margin-right:auto}
+.nowthen{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.nowthen .col{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
+.nowthen .col.then{border-color:var(--accent);box-shadow:var(--shadow)}
+.nowthen h3{font-size:13px;font-weight:600;letter-spacing:.8px;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
+.nowthen .then h3{color:var(--accent)}
+.nowthen ul{list-style:none}
+.nowthen li{padding:11px 0;border-top:1px solid var(--line);color:var(--body)}
+.nowthen li b{color:var(--ink);font-weight:600;display:block}
+.invest{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 22px;box-shadow:var(--shadow)}
+.invest .row{display:flex;justify-content:space-between;gap:18px;align-items:flex-start;padding:18px 0;border-top:1px solid var(--line)}
+.invest .row:first-child{border-top:0}
+.invest .row b{color:var(--ink);display:block;margin-bottom:3px}
+.invest .row span{color:var(--muted);font-size:14.5px}
+.invest .amt{font-family:"Instrument Serif",Georgia,serif;font-size:34px;color:var(--ink);white-space:nowrap;line-height:1}
+.invest .foot{color:var(--muted);font-size:14px;padding:14px 0 16px;border-top:1px solid var(--line)}
+.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+.steps3 div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0;counter-increment:s}
+.steps3 div::before{content:counter(s);font-family:"Instrument Serif",Georgia,serif;font-size:30px;color:var(--accent);display:block;line-height:1;margin-bottom:8px}
+.steps3 b{color:var(--ink);display:block;margin-bottom:4px}
+.steps3 span{color:var(--body);font-size:15px}
+.photo img{display:block;width:210px;max-width:100%;height:auto;border-radius:10px}
+.thumbs img{width:44px;height:44px;object-fit:cover;border-radius:8px;display:block}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}}
+@media (max-width:760px){.nowthen,.steps3{grid-template-columns:1fr}.invest .amt{font-size:28px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img class="logo" src="logo.png" alt="RelayOps AI"><div class="built">Built for Rent A Bro</div>
+    <div class="by">Scope of work<br>Prepared for Motti</div>
+  </header>
+
+  <section class="hero">
+    <div class="kicker">Your front desk, on your business WhatsApp</div>
+    <h1>Your customers answered. Your business connected.</h1>
+    <p class="lede">While you are on a job or asleep, the agent answers your customers, asks what you would ask, and puts the finished job in Jobber. You only set the price.</p>
+  </section>
+
+
+  <section class="block" aria-labelledby="pain">
+    <div class="kicker">From our call</div>
+    <h2 id="pain">How it runs today, and how it runs after.</h2>
+    <p class="sub">The left side is what you described to me. The right side is the same day with the system in place.</p>
+    <div class="nowthen">
+      <div class="col now">
+        <h3>Today</h3>
+        <ul>
+          <li><b>Every message waits for you.</b>Almost all your work comes in on WhatsApp, and you are the one answering it.</li>
+          <li><b>You are on a job when the next customer writes.</b>They wait until you are free.</li>
+          <li><b>The same questions, typed again.</b>Where, when, which floor, send a photo.</li>
+          <li><b>Nothing talks to anything else.</b>WhatsApp, Jobber, email, calendar and ChatGPT each know a piece.</li>
+          <li><b>The business is not at the size to hire someone for this.</b>So it stays on you.</li>
+        </ul>
+      </div>
+      <div class="col then">
+        <h3>With the system</h3>
+        <ul>
+          <li><b>Customers get an answer right away.</b>Day or night, in your tone, by your rules.</li>
+          <li><b>The questions are already asked.</b>You open a finished job, not a chat to scroll.</li>
+          <li><b>The job is already in Jobber.</b>Nothing gets typed twice.</li>
+          <li><b>One place knows everything.</b>Your ChatGPT sees Jobber, email, calendar and what the agent handled.</li>
+          <li><b>You do the part only you can do.</b>Set the price, run the job, grow the business.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="see-it">
+    <div class="kicker">See it work</div>
+    <h2 id="see-it">Three messages you get every week.</h2>
+    <p class="sub">Pick one. Press Play to watch it step by step. The right side shows what the agent is doing at each moment.</p>
+
+    <div class="tabs" role="tablist" aria-label="Choose a chat">
+      <button class="tab" role="tab" id="tab-a" aria-selected="true" aria-controls="demo-area" data-s="a">A couch at 9pm</button>
+      <button class="tab" role="tab" id="tab-b" aria-selected="false" aria-controls="demo-area" data-s="b" tabindex="-1">A voice note in Hebrew</button>
+      <button class="tab" role="tab" id="tab-c" aria-selected="false" aria-controls="demo-area" data-s="c" tabindex="-1">How much?</button>
+    </div>
+
+    <div class="demo" id="demo-area" role="tabpanel" aria-labelledby="tab-a">
+      <div class="phone">
+        <div class="screen">
+          <div class="chat-head">
+            <div class="avatar" id="cust-initials" aria-hidden="true">DR</div>
+            <div><b id="cust-name">Dovid R.</b><span>Chat on your business number</span></div>
+          </div>
+          <div class="chat" id="chat" aria-live="polite"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>What the agent is doing</h3>
+          <div class="controls">
+            <button class="btn" id="play" type="button">
+              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5v11l9.5-5.5z" fill="currentColor"/></svg>
+              <span id="play-label">Play</span>
+            </button>
+            <button class="btn ghost" id="showall" type="button">Show the whole chat</button>
+          </div>
+        </div>
+        <ol class="steps" id="steps"></ol>
+        <p class="note" id="scenario-note"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="lands">
+    <div class="kicker">What lands with you</div>
+    <h2 id="lands">One message, and the job is already in Jobber.</h2>
+    <p class="sub">From the couch chat above. You read it, reply with your number, and nothing gets typed twice.</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-top"><span class="card-title">Message to you</span><span class="tag">Example</span></div>
+        <div class="wa-msg">
+          <div class="bubble">
+            <b>New job: Moving help</b>
+            <ul class="rows">
+              <li><span class="k">Customer</span><span class="v">Dovid R.</span></li>
+              <li><span class="k">Job</span><span class="v">Move one couch, about 7 feet long</span></li>
+              <li><span class="k">When</span><span class="v">Sunday, around 11 AM</span></li>
+              <li><span class="k">From</span><span class="v">Crown Heights, 4th floor walk up, narrow stairs</span></li>
+              <li><span class="k">To</span><span class="v">Flatbush, ground floor</span></li>
+              <li><span class="k">Photos</span><span class="v"><span class="thumbs">
+                <img src="couch.jpg" alt="Couch photo">
+              </span></span></li>
+            </ul>
+            <span class="needs">Needs a price</span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-top"><span class="card-title">In Jobber</span><span class="tag">Example</span></div>
+        <div class="jobber">
+          <div class="jobber-head"><b>Request: Couch move</b><span class="status">New request</span></div>
+          <div class="jobber-body">
+            <div class="field"><span class="k">Client</span><span class="v">Dovid R.</span></div>
+            <div class="field"><span class="k">Requested</span><span class="v">Sunday, around 11 AM</span></div>
+            <div class="field"><span class="k">Property</span><span class="v">Crown Heights, 4th floor, no elevator</span></div>
+            <div class="field"><span class="k">Details</span><span class="v">One couch to a ground floor apartment in Flatbush. Narrow stairs. Photo attached.</span></div>
+            <div class="field"><span class="k">Source</span><span class="v">Business WhatsApp, written up by the agent</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="morning">
+    <div class="kicker">Every morning, one message</div>
+    <h2 id="morning">Your day, before you open anything.</h2>
+    <p class="sub">It reads your Jobber and last night's chats, then sends you one message to start the day.</p>
+    <div class="card" style="max-width:560px">
+      <div class="card-top"><span class="card-title">Good morning message</span><span class="tag">Example</span></div>
+      <div class="wa-msg morning">
+        <div class="bubble">
+          <h4>Today</h4>
+          <ul>
+            <li><span class="t">9:00 AM</span>Moving help, Leah K. Two guys.</li>
+            <li><span class="t">1:30 PM</span>Shelves and a TV, Yael S.</li>
+            <li><span class="t">5:00 PM</span>Dresser assembly, Mendel B.</li>
+          </ul>
+          <h4>New requests since yesterday</h4>
+          <ul>
+            <li>Dovid R. Couch move, Sunday.</li>
+            <li>Chaim L. Two guys, three hours, Friday.</li>
+            <li>Rivky T. Pressure washing a porch, next week.</li>
+          </ul>
+          <h4>Waiting on you</h4>
+          <ul>
+            <li>Dovid R. needs a price.</li>
+            <li>Chaim L. needs a price.</li>
+            <li>Yael S. asked if 1:30 can move to 2:00.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="ask">
+    <div class="kicker">Ask it anything</div>
+    <h2 id="ask">Your own ChatGPT, now knowing your business.</h2>
+    <p class="sub">The ChatGPT you already use every day gets connected to Jobber, your email and your calendar. Tap a question.</p>
+    <div class="gpt">
+      <div class="gpt-head"><b>Your ChatGPT</b><span class="tag">Example answers</span></div>
+      <div class="gpt-body" id="gpt-body" aria-live="polite">
+        <p class="empty">Tap a question below to see the kind of answer you get.</p>
+      </div>
+      <div class="chips" id="chips">
+        <button class="chip" type="button" aria-pressed="false" data-q="0">What jobs do I have this week?</button>
+        <button class="chip" type="button" aria-pressed="false" data-q="1">Who has not paid yet?</button>
+        <button class="chip" type="button" aria-pressed="false" data-q="2">Who is waiting on a price from me?</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="yours">
+    <div class="grid2">
+      <div class="list-card">
+        <div class="kicker">What stays with you</div>
+        <h2 id="yours">You stay the boss of it.</h2>
+        <ul>
+          <li><b>Every price.</b> The agent never says a number. It tells the customer you will send it.</li>
+          <li><b>Approving replies at the start.</b> At first you see each reply and okay it, until you trust how it talks.</li>
+          <li><b>One switch turns it off.</b> Flip it and your WhatsApp is back to just you.</li>
+          <li><b>Every account in your name.</b> Your WhatsApp, your Jobber, your ChatGPT. Nothing is held by me.</li>
+        </ul>
+      </div>
+      <div class="list-card off">
+        <div class="kicker">What it leaves alone</div>
+        <h2>Only your business chats.</h2>
+        <ul>
+          <li><b>Your personal WhatsApp.</b> It only works on the business number.</li>
+          <li><b>Group chats.</b> Your crew groups stay exactly as they are.</li>
+          <li><b>Phone calls.</b> Calls keep ringing your phone like today.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="next">
+    <div class="list-card next">
+      <div class="kicker">Where it can go next</div>
+      <h2 id="next">When you want more.</h2>
+      <ul>
+        <li><b>Your workers.</b> You confirm a job, it messages your guys and tells you who said yes.</li>
+        <li><b>Google reviews.</b> After a job, it asks the customer for a review.</li>
+        <li><b>A new website.</b> One that sends people straight to your WhatsApp.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="invest">
+    <div class="kicker">The investment</div>
+    <h2 id="invest">One price to build it, one to run it.</h2>
+    <div class="invest">
+      <div class="row"><div><b>Building it</b><span>The full system on this page, built, connected and tested with you. Half to start, half when it is answering your real customers.</span></div><div class="amt">$2,000</div></div>
+      <div class="row"><div><b>Running it, each month</b><span>Up to 3,000 agent messages a month. Over that, it keeps answering and we talk. Covers the AI, hosting, and monthly tuning of the agent and your ChatGPT.</span></div><div class="amt">$249</div></div>
+      <div class="foot">Every account stays in your name, so WhatsApp's connection fee (about $60 a month) and message fees (usually under $15) go on your card. If WhatsApp will not connect your number, you pay only the first half.</div>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="start">
+    <div class="kicker">How we start</div>
+    <h2 id="start">One call, then I build.</h2>
+    <div class="steps3">
+      <div><b>A setup call.</b><span>You walk me through your services, what you ask for each kind of job, your rules and how you talk. That is what the agent is built from.</span></div>
+      <div><b>I build and connect it.</b><span>About four weeks. The first week is your ChatGPT and Jobber. The WhatsApp side is tested on your number before it talks to anyone.</span></div>
+      <div><b>You approve, then it runs.</b><span>At first you okay each reply. When you trust it, it answers on its own, and I keep tuning it every month.</span></div>
+    </div>
+  </section>
+
+  <footer>
+    <div><b>Moses Elirone</b>RelayOps AI &middot; WhatsApp (347) 972-7633 &middot; relayopsai.com</div>
+    <div>Every customer, job and number on this page is made up for the demo.</div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var couchSVG = '<img src="couch.jpg" alt="Photo of the couch" width="210" height="140">';
+
+  function waveSVG(){
+    var h = [6,12,18,10,22,14,8,20,26,16,10,18,24,12,8,16,22,10,14,20,8,12,18,10,6,14,20,12];
+    var s = '<svg class="wave" viewBox="0 0 168 28" preserveAspectRatio="none" aria-hidden="true">';
+    for (var i=0;i<h.length;i++){
+      s += '<rect x="'+(i*6)+'" y="'+((28-h[i])/2)+'" width="3" height="'+h[i]+'" rx="1.5" fill="var(--bubble-meta)"/>';
+    }
+    return s + '</svg>';
+  }
+
+  var S = {
+    a: {
+      name:"Dovid R.", initials:"DR", day:"Yesterday",
+      note:"The agent asks the same questions you would, in the order you would. The price stays with you.",
+      steps:[
+        {label:"Read the message"},
+        {label:"Matched it to Moving help"},
+        {label:"Asked what is still missing"},
+        {label:"Looked at the photo", detail:"One couch, three seats, about 7 feet. A two person carry."},
+        {label:"Checked the rule: never say a price", rule:true},
+        {label:"Wrote the job into Jobber"},
+        {label:"Sent the owner the write-up", detail:"Couch move, Sunday 11 AM, 4th floor walk up to Flatbush ground floor, photo attached. Needs a price."}
+      ],
+      events:[
+        {who:"c", time:"9:02 PM", text:"Hi, do you guys help move a couch? I need it moved this Sunday", light:[0,1]},
+        {who:"a", time:"9:02 PM", text:"Hi Dovid, yes we do moving help. A few quick questions so we can set it up: where is it now and where is it going? Which floor on each side, and are there stairs or an elevator? What time Sunday works for you? If you can send a photo of the couch that helps a lot.", light:[2]},
+        {who:"c", time:"9:05 PM", text:"Crown Heights to Flatbush. 4th floor no elevator, stairs are kind of narrow. New place is ground floor. Around 11?"},
+        {who:"c", time:"9:06 PM", kind:"photo", text:"This is it", light:[3]},
+        {who:"a", time:"9:06 PM", text:"Got it, thanks. So: one couch, 4th floor walk up in Crown Heights with narrow stairs, to a ground floor in Flatbush, Sunday around 11 AM. Motti will send you the price shortly.", light:[4,5,6]}
+      ]
+    },
+    b: {
+      name:"Yael S.", initials:"YS", day:"Yesterday",
+      note:"It hears the voice note, answers in the customer's language, and still writes your job up in English.",
+      steps:[
+        {label:"Heard a voice note"},
+        {label:"Wrote down what was said", he:"שלום, אני צריכה מישהו שיתלה לי שני מדפים וטלוויזיה בסלון. אפשר ביום רביעי?", en:"Hi, I need someone to hang two shelves and a TV in the living room. Is Wednesday possible?"},
+        {label:"Matched it to Handyman work"},
+        {label:"Answered in Hebrew"},
+        {label:"Asked what is still missing"},
+        {label:"Checked the rule: never say a price", rule:true},
+        {label:"Wrote the job into Jobber"},
+        {label:"Sent the owner the write-up", detail:"In English: hang two shelves and a TV, Wednesday. Waiting on address, floor and TV size. Needs a price."}
+      ],
+      events:[
+        {who:"c", time:"10:41 PM", kind:"voice", len:"0:24", light:[0,1,2]},
+        {who:"a", time:"10:41 PM", rtl:true, text:"שלום יעל! בשמחה. כמה פרטים קטנים: מה הכתובת ובאיזו קומה? כמה אינץ׳ הטלוויזיה, ויש לך כבר מתקן לתלייה? אם אפשר, שלחי תמונה של הקיר. מוטי ישלח לך את המחיר בקרוב.", trans:"Hi Yael! Happy to help. A few details: what is the address and which floor? How many inches is the TV, and do you already have a wall mount? If you can, send a photo of the wall. Motti will send you the price soon.", light:[3,4,5,6,7]}
+      ]
+    },
+    c: {
+      name:"Chaim L.", initials:"CL", day:"Yesterday",
+      note:"A price question never gets a number from the agent. It goes straight to you, with the details already collected.",
+      steps:[
+        {label:"Read the message"},
+        {label:"Price question: hand to the owner", rule:true, detail:"Price questions always go to you. The agent does not guess, round or hint."},
+        {label:"Told the customer the owner sets every price"},
+        {label:"Asked what is still missing"},
+        {label:"Wrote the job into Jobber"},
+        {label:"Sent the owner the write-up", detail:"Chaim L. wants two guys for three hours, Friday 10 AM, clearing a basement in Crown Heights. Needs a price."}
+      ],
+      events:[
+        {who:"c", time:"4:17 PM", text:"How much for 2 guys for 3 hours?", light:[0,1]},
+        {who:"a", time:"4:17 PM", text:"Hi Chaim, Motti sets every price himself and he will reply to you shortly. So he can give you the right number: what is the job, where is it, and what day and time?", light:[2,3]},
+        {who:"c", time:"4:20 PM", text:"Clearing out a basement, Crown Heights. Friday 10am"},
+        {who:"a", time:"4:20 PM", text:"Thanks Chaim. Two guys, about three hours, clearing a basement in Crown Heights, Friday 10 AM. I passed it to Motti and he will send you the price.", light:[4,5]}
+      ]
+    }
+  };
+
+  var chat = document.getElementById("chat");
+  var stepsEl = document.getElementById("steps");
+  var playBtn = document.getElementById("play");
+  var playLabel = document.getElementById("play-label");
+  var showAll = document.getElementById("showall");
+  var current = "a";
+  var timers = [];
+
+  function esc(t){ var d=document.createElement("div"); d.textContent=t; return d.innerHTML; }
+
+  function clearTimers(){ for (var i=0;i<timers.length;i++){ clearTimeout(timers[i]); } timers = []; }
+
+  function bubble(ev){
+    var el = document.createElement("div");
+    el.className = "msg " + (ev.who === "c" ? "in" : "out");
+    var html = "";
+    if (ev.who === "a"){ html += '<span class="who">Sent by the agent</span>'; }
+    if (ev.kind === "photo"){
+      el.className += " photo";
+      html += couchSVG + '<span class="cap">' + esc(ev.text) + '</span>';
+    } else if (ev.kind === "voice"){
+      html += '<span class="voice"><span class="pbtn" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12"><path d="M3 1.5v9l7.5-4.5z" fill="var(--btn-ink)"/></svg></span>' + waveSVG() + '<span class="len">' + ev.len + '</span></span>';
+      el.setAttribute("aria-label", "Voice note, " + ev.len);
+    } else {
+      html += '<span' + (ev.rtl ? ' lang="he"' : '') + '>' + esc(ev.text) + '</span>';
+    }
+    if (ev.rtl){ el.setAttribute("dir","rtl"); el.setAttribute("lang","he"); }
+    if (ev.trans){ html += '<span class="trans" lang="en" dir="ltr">In English: ' + esc(ev.trans) + '</span>'; }
+    html += '<span class="meta" dir="ltr">' + ev.time + '</span>';
+    el.innerHTML = html;
+    return el;
+  }
+
+  function buildSteps(sc){
+    stepsEl.innerHTML = "";
+    sc.steps.forEach(function(st){
+      var li = document.createElement("li");
+      if (st.rule){ li.className = "rule"; }
+      var h = '<span class="label">' + esc(st.label) + '</span>';
+      if (st.he){
+        h += '<div class="detail"><span class="he" lang="he" dir="rtl" style="display:block">' + esc(st.he) + '</span><span class="en">' + esc(st.en) + '</span></div>';
+      } else if (st.detail){
+        h += '<div class="detail">' + esc(st.detail) + '</div>';
+      }
+      li.innerHTML = h;
+      stepsEl.appendChild(li);
+    });
+  }
+
+  function light(idxs){
+    var lis = stepsEl.children;
+    for (var i=0;i<lis.length;i++){ if (lis[i].classList.contains("active")){ lis[i].classList.remove("active"); lis[i].classList.add("done"); } }
+    idxs.forEach(function(i){ if (lis[i]){ lis[i].classList.add("active"); } });
+  }
+
+  function finishLights(){
+    var lis = stepsEl.children;
+    for (var i=0;i<lis.length;i++){ lis[i].classList.remove("active"); lis[i].classList.add("done"); }
+  }
+
+  function dayChip(sc){ var d=document.createElement("div"); d.className="day"; d.textContent=sc.day; return d; }
+
+  function showComplete(){
+    clearTimers();
+    var sc = S[current];
+    chat.innerHTML = "";
+    chat.appendChild(dayChip(sc));
+    sc.events.forEach(function(ev){ var b = bubble(ev); b.style.animation = "none"; chat.appendChild(b); });
+    buildSteps(sc);
+    finishLights();
+    chat.scrollTop = 0;
+    setPlaying(false);
+  }
+
+  function setPlaying(on){
+    playLabel.textContent = on ? "Playing" : "Play";
+    playBtn.disabled = on;
+  }
+
+  function play(){
+    if (reduce){ showComplete(); return; }
+    clearTimers();
+    var sc = S[current];
+    chat.innerHTML = "";
+    chat.appendChild(dayChip(sc));
+    buildSteps(sc);
+    setPlaying(true);
+    var t = 500;
+    sc.events.forEach(function(ev){
+      if (ev.who === "a"){
+        var typingAt = t;
+        timers.push(setTimeout(function(){
+          var ty = document.createElement("div");
+          ty.className = "typing"; ty.id = "typing";
+          ty.setAttribute("aria-label","The agent is writing");
+          ty.innerHTML = "<i></i><i></i><i></i>";
+          chat.appendChild(ty); chat.scrollTop = chat.scrollHeight;
+        }, typingAt));
+        t += 1300;
+      }
+      timers.push(setTimeout(function(){
+        var ty = document.getElementById("typing"); if (ty){ ty.remove(); }
+        chat.appendChild(bubble(ev));
+        chat.scrollTop = chat.scrollHeight;
+        if (ev.light){ light(ev.light); }
+      }, t));
+      t += (ev.light && ev.light.length > 2) ? 2600 : 1800;
+    });
+    timers.push(setTimeout(function(){ finishLights(); setPlaying(false); }, t));
+  }
+
+  var tabs = document.querySelectorAll(".tab");
+  function select(key, focus){
+    current = key;
+    tabs.forEach(function(tb){
+      var on = tb.getAttribute("data-s") === key;
+      tb.setAttribute("aria-selected", on ? "true" : "false");
+      tb.setAttribute("tabindex", on ? "0" : "-1");
+      if (on){
+        document.getElementById("demo-area").setAttribute("aria-labelledby", tb.id);
+        if (focus){ tb.focus(); }
+      }
+    });
+    var sc = S[key];
+    document.getElementById("cust-name").textContent = sc.name;
+    document.getElementById("cust-initials").textContent = sc.initials;
+    document.getElementById("scenario-note").textContent = sc.note;
+    showComplete();
+  }
+  tabs.forEach(function(tb, i){
+    tb.addEventListener("click", function(){ select(tb.getAttribute("data-s")); });
+    tb.addEventListener("keydown", function(e){
+      var keys = ["a","b","c"], n = keys.indexOf(current);
+      if (e.key === "ArrowRight"){ e.preventDefault(); select(keys[(n+1)%3], true); }
+      if (e.key === "ArrowLeft"){ e.preventDefault(); select(keys[(n+2)%3], true); }
+    });
+  });
+  playBtn.addEventListener("click", play);
+  showAll.addEventListener("click", showComplete);
+
+  var answers = [
+    '<p>You have five jobs this week:</p><ul><li><b>Today 9:00 AM</b>, moving help for Leah K., two guys.</li><li><b>Today 1:30 PM</b>, shelves and a TV for Yael S.</li><li><b>Today 5:00 PM</b>, dresser assembly for Mendel B.</li><li><b>Friday 10:00 AM</b>, basement clear out for Chaim L., if he takes your price.</li><li><b>Sunday 11:00 AM</b>, couch move for Dovid R., also waiting on your price.</li></ul>',
+    '<p>Two invoices in Jobber are still open:</p><ul><li><b>Leah K.</b>, move from last Monday. Invoice sent Tuesday.</li><li><b>Mendel B.</b>, closet assembly from last week. Invoice sent Thursday.</li></ul><p>Want me to draft a short reminder for each?</p>',
+    '<p>Two customers are waiting on a price from you:</p><ul><li><b>Dovid R.</b>, couch move Sunday, 4th floor walk up. Asked last night at 9:02 PM.</li><li><b>Chaim L.</b>, two guys for three hours Friday. Asked yesterday at 4:17 PM.</li></ul><p>Both have full write ups in Jobber.</p>'
+  ];
+  var qs = ["What jobs do I have this week?","Who has not paid yet?","Who is waiting on a price from me?"];
+  var body = document.getElementById("gpt-body");
+  var chips = document.querySelectorAll(".chip");
+  chips.forEach(function(ch){
+    ch.addEventListener("click", function(){
+      var i = +ch.getAttribute("data-q");
+      chips.forEach(function(c){ c.setAttribute("aria-pressed", c === ch ? "true" : "false"); });
+      body.innerHTML = '<div class="q">' + esc(qs[i]) + '</div><div class="a">' + answers[i] + '</div>';
+    });
+  });
+
+  select("a");
+})();
+
+(function(){var els=document.querySelectorAll("section.block");if(!("IntersectionObserver" in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:.08});
+els.forEach(function(el){var r=el.getBoundingClientRect();if(r.top>window.innerHeight*0.9){el.classList.add("reveal");io.observe(el);}});})();
+</script>
+</body>
+</html>
